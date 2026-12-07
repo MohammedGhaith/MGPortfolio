@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Control Plane design system: light tokens on :root, dark on .dark */
+:root {
+  --bg: #f7f7f5;
+  --panel: #ffffff;
+  --line: #e2e3e5;
+  --edge: #c9ccd0;
+  --ink: #121315;
+  --muted: #5a5e64;
+  --soft: #3b3f45;
+  --accent: #f16728;
+  --accent-ink: #c24e17;
+  --slab-1: #d9dbde;
+  --slab-2: #cfd2d6;
+  --slab-3: #c4c8cd;
+  --slab-4: #b9bec4;
+  --ok-bg: #e3f4ea;
+  --ok-ink: #1e6b3c;
+  --dz-bg: #fce9de;
+  --dz-ink: #a6461a;
+  --rd-bg: #e6ebfa;
+  --rd-ink: #2f4a9e;
+}
+
+.dark {
+  --bg: #0e0f11;
+  --panel: #141619;
+  --line: #26292d;
+  --edge: #3a3d42;
+  --ink: #f3f1ee;
+  --muted: #a3a6ab;
+  --soft: #c9cbcf;
+  --accent: #f16728;
+  --accent-ink: #f16728;
+  --slab-1: #24272b;
+  --slab-2: #2b2e33;
+  --slab-3: #33373c;
+  --slab-4: #3c4046;
+  --ok-bg: #203a2b;
+  --ok-ink: #9fe0b5;
+  --dz-bg: #3a2a1e;
+  --dz-ink: #f7b48e;
+  --rd-bg: #22283a;
+  --rd-ink: #afc0f2;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display:
+    var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: #111;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
