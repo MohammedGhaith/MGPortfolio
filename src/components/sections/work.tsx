@@ -1,3 +1,4 @@
+import { ProjectDiagram } from "@/components/project-diagram";
 import { Section } from "@/components/ui/section";
 import { StatusChip } from "@/components/ui/status-chip";
 import { projects } from "@/content/site";
@@ -11,13 +12,14 @@ export function Work() {
       title="Selected work"
       intro="Client names are anonymized. Every project carries its real status, so design and research work is never shown as delivered."
     >
-      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
         {featured.map((p) => (
           <li
             key={p.title}
-            className="flex flex-col gap-3 rounded-xl border border-line bg-panel p-6"
+            className="tape relative flex flex-col gap-3 rounded-xl border border-line bg-panel p-5 transition-transform hover:-translate-y-1 motion-reduce:transform-none"
           >
-            <div className="flex items-start justify-between gap-3 text-[13px]">
+            {p.diagram ? <ProjectDiagram name={p.diagram} /> : null}
+            <div className="flex items-start justify-between gap-3 pt-1 text-[13px]">
               <span className="text-muted">{p.client}</span>
               <StatusChip status={p.status} />
             </div>

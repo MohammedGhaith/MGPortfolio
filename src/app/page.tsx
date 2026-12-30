@@ -3,6 +3,7 @@ import { About } from "@/components/sections/about";
 import { Career } from "@/components/sections/career";
 import { Contact } from "@/components/sections/contact";
 import { Expertise } from "@/components/sections/expertise";
+import { Faq } from "@/components/sections/faq";
 import { Footer } from "@/components/sections/footer";
 import { Hero } from "@/components/sections/hero";
 import { ProofStrip } from "@/components/sections/proof-strip";
@@ -27,6 +28,7 @@ export default function Home() {
         <Career />
         <Expertise />
         <Services />
+        <Faq />
         <Contact />
       </main>
       <Footer />

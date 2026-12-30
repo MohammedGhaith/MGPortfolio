@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AI_SAFE_STATUSES, projects, stats, site } from "@/content/site";
+import { AI_SAFE_STATUSES, faq, overlap, projects, stats, site } from "@/content/site";
 
 describe("portfolio content guardrails", () => {
   it("never shows AI work as delivered", () => {
@@ -18,7 +18,7 @@ describe("portfolio content guardrails", () => {
   });
 
   it("keeps private financial amounts off the site", () => {
-    const text = JSON.stringify({ projects, stats, site });
+    const text = JSON.stringify({ projects, stats, site, faq, overlap });
     expect(text).not.toMatch(/\$\s?\d/);
   });
 

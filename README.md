@@ -2,7 +2,7 @@
 
 Personal portfolio and technology platform for Mohammed Ghaith: Infrastructure, Cloud & AI FDE Engineering.
 
-**Design direction:** Control Plane — dark by default with a light theme, signal orange `#F16728` from the MG logo, Inter Tight + Inter, and an animated isometric platform stack in the hero.
+**Design direction:** Control Plane — dark by default with a light theme, signal orange `#F16728` from the MG logo, Inter Tight + Inter, and an animated isometric platform stack in the hero with the portrait rising out of it. Project cards carry simplified sketches, never real topologies.
 
 ## Stack
 

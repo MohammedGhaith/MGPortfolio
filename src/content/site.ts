@@ -269,6 +269,14 @@ export const expertise = [
   },
 ] as const;
 
+export type DiagramKey =
+  | "provisioning"
+  | "recovery"
+  | "licensing"
+  | "vault"
+  | "privateCloud"
+  | "privateAi";
+
 export type Project = {
   title: string;
   client: string;
@@ -278,6 +286,7 @@ export type Project = {
   area: string;
   featured: boolean;
   ai?: boolean;
+  diagram?: DiagramKey;
 };
 
 export const projects: Project[] = [
@@ -289,6 +298,7 @@ export const projects: Project[] = [
     outcome:
       "VM and container provisioning cut from four days to about one hour with Ansible, vRA and ITSM integration.",
     metric: "4 days → 1 hour",
+    diagram: "provisioning",
     featured: true,
   },
   {
@@ -299,6 +309,7 @@ export const projects: Project[] = [
     outcome:
       "SRM-based recovery for ~90 critical applications; failover cut from 4 hours to 45 minutes.",
     metric: "4h → 45 min",
+    diagram: "recovery",
     featured: true,
   },
   {
@@ -309,6 +320,7 @@ export const projects: Project[] = [
     outcome:
       "Right-sized licensing and renegotiated a three-year agreement for ~70% savings.",
     metric: "~70% saved",
+    diagram: "licensing",
     featured: true,
   },
   {
@@ -319,6 +331,7 @@ export const projects: Project[] = [
     outcome:
       "Air-gapped cyber-recovery vault protecting critical systems and backups.",
     metric: "Air-gapped vault",
+    diagram: "vault",
     featured: true,
   },
   {
@@ -329,6 +342,7 @@ export const projects: Project[] = [
     outcome:
       "VMware Cloud Foundation on VxRail with NSX-T, vSAN and OpenShift integration.",
     metric: "VCF private cloud",
+    diagram: "privateCloud",
     featured: true,
   },
   {
@@ -338,6 +352,7 @@ export const projects: Project[] = [
     area: "AI architecture",
     outcome: "Reference design for a secure, private LLM platform on GCP.",
     metric: "Reference design",
+    diagram: "privateAi",
     featured: true,
     ai: true,
   },
@@ -418,4 +433,47 @@ export const contactIntents = [
   { value: "consulting", label: "Consulting project" },
   { value: "partnership", label: "Partnership or speaking" },
   { value: "hello", label: "Just saying hello" },
+] as const;
+
+export const overlap = {
+  title: "Operations on one side, engineering on the other. I work in both.",
+  left: {
+    name: "Operations",
+    items: ["Disaster recovery", "Audit and controls", "Budgets and vendors"],
+  },
+  right: {
+    name: "Engineering",
+    items: ["Automation", "Hybrid cloud", "AI infrastructure"],
+  },
+  result: [
+    "Changes that pass audit",
+    "Recovery that is tested",
+    "One owner, design to handover",
+  ],
+} as const;
+
+export const faq = [
+  {
+    question: "Where can you work?",
+    answer:
+      "I'm based in Cairo and open to roles in the Netherlands, Europe and the Middle East.",
+  },
+  {
+    question: "Do you lead teams or work hands-on?",
+    answer:
+      "Both. I lead 16 engineers today, and I still design and automate platforms.",
+  },
+  {
+    question: "Which industries do you know?",
+    answer: "Mostly banking, plus global retail and telecom.",
+  },
+  {
+    question: "Is your AI work in production?",
+    answer:
+      "Not yet. It is design and research, and I label it that way. The infrastructure underneath it is what I have run for 16+ years.",
+  },
+  {
+    question: "Which languages do you speak?",
+    answer: "Arabic natively, English fluently, and good Italian.",
+  },
 ] as const;
