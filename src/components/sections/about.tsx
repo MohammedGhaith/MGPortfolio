@@ -1,3 +1,4 @@
+import { OverlapDiagram } from "@/components/overlap-diagram";
 import { Section } from "@/components/ui/section";
 import { about, certifications, education, languages } from "@/content/site";
 
@@ -37,6 +38,7 @@ export function About() {
           </div>
         </aside>
       </div>
+      <OverlapDiagram />
     </Section>
   );
 }

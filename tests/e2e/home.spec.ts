@@ -11,10 +11,24 @@ test("home page shows the brand promise and key sections", async ({ page }) => {
     "Career",
     "Expertise",
     "Consulting services",
+    "Straight answers",
   ]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
   await expect(page.getByRole("region", { name: "Key achievements" }).getByText("7,000+")).toBeVisible();
+});
+
+test("portrait image is served", async ({ request }) => {
+  const res = await request.get("/portrait.webp");
+  expect(res.status()).toBe(200);
+});
+
+test("FAQ answers open on click", async ({ page }) => {
+  await page.goto("/");
+  const answer = page.getByText("It is design and research", { exact: false });
+  await expect(answer).toBeHidden();
+  await page.getByText("Is your AI work in production?").click();
+  await expect(answer).toBeVisible();
 });
 
 test("page never scrolls sideways", async ({ page }) => {
